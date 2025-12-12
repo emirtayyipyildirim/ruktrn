@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Rukiye Tören - Doğum Günü Sürprizi</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ffb6d9, #ffd6e8);
+        overflow: hidden;
+        font-family: "Times New Roman", serif;
+    }
+
+    /* BOKEH ARKA PLAN EFEKTLERİ */
+    .bokeh {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        filter: blur(40px);
+        animation: bokehMove 12s infinite alternate ease-in-out;
+    }
+    @keyframes bokehMove {
+        0% { transform: translateY(0) translateX(0); }
+        100% { transform: translateY(-120px) translateX(80px); }
+    }
+
+    /* Kalpler uçuşuyor */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: pink;
+        transform: rotate(45deg);
+        animation: float 6s infinite ease-in-out;
+        opacity: 0.8;
+    }
+    .heart:before,
+    .heart:after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: pink;
+        border-radius: 50%;
+    }
+    .heart:before { top: -10px; left: 0; }
+    .heart:after { left: -10px; top: 0; }
+
+    @keyframes float {
+        0% { transform: translateY(0) rotate(45deg); opacity: .8; }
+        50% { transform: translateY(-50px) rotate(45deg); opacity: 1; }
+        100% { transform: translateY(0) rotate(45deg); opacity: .4; }
+    }
+
+    /* Sabit yan kalpler */
+    .side-hearts {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 26px;
+        color: #ff5c9e;
+        line-height: 40px;
+        animation: sway 3s infinite ease-in-out;
+    }
+    @keyframes sway {
+        0% { transform: translateY(-50%) translateX(0); }
+        50% { transform: translateY(-50%) translateX(8px); }
+        100% { transform: translateY(-50%) translateX(0); }
+    }
+
+    /* Parıltılar */
+    .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        animation: sparkle 3s infinite ease-in-out;
+        opacity: 0.6;
+        box-shadow: 0 0 12px white;
+    }
+    @keyframes sparkle {
+        0% { transform: scale(0.5); opacity: 0.2; }
+        50% { transform: scale(1.5); opacity: 1; }
+        100% { transform: scale(0.5); opacity: 0.2; }
+    }
+
+    /* ZARF */
+    .envelope-box {
+        text-align: center;
+        margin-top: 50px;
+        animation: fadeIn 2s ease;
+    }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+    .envelope-img {
+        width: 280px;
+        transition: .4s;
+        animation: breathe 3s infinite ease-in-out;
+    }
+    @keyframes breathe {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    .title {
+        margin-top: 8px;
+        font-size: 22px;
+        color: #7a004f;
+        font-weight: bold;
+        text-shadow: 0 0 8px #ffb3d9;
+    }
+
+    .open-btn {
+        margin-top: 20px;
+        padding: 14px 40px;
+        background: #ff8cb3;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(255, 100, 150, .8);
+        transition:.3s;
+    }
+    .open-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px rgba(255, 140, 180, 1);
+    }
+
+    /* A4 MEKTUP */
+    #letter {
+        width: 0;
+        height: 0;
+        opacity: 0;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.3);
+        position: absolute;
+        top: 120px;
+        left: 50%;
+        transform: translateX(-50%) scale(.4);
+        transition: 1s ease;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+    #letter.open {
+        width: 60%;
+        max-width: 780px;
+        height: auto;
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+
+    .glow-flash {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(255,255,255,.8), transparent);
+        opacity: 0;
+        animation: flash .6s forwards ease;
+    }
+    @keyframes flash { from {opacity:1;} to {opacity:0;} }
+
+    /* TELİF */
+    .copyright {
+        position: fixed;
+        bottom: 10px;
+        width: 100%;
+        text-align: center;
+        color: #7a004f;
+        font-size: 14px;
+        font-weight: bold;
+        opacity: 0.7;
+    }
+/* ZARF ÜSTÜ KURDELE */ */
+.ribbon {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 50px;
+    background: url('https://i.ibb.co/HTgG7nz/ribbon.png') no-repeat center;
+    background-size: contain;
+    animation: ribbonFloat 3s infinite ease-in-out;
+}
+@keyframes ribbonFloat {
+    0% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+/* PROFESYONEL EKSTRA EFEKTLER */
+
+/* 5 — GELİŞMİŞ BOKEH IŞIKLARI */
+.bokeh-strong {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    filter: blur(55px);
+    animation: bokehFloat 14s infinite ease-in-out;
+}
+@keyframes bokehFloat {
+    0% { transform: translateY(0) translateX(0); opacity: .8; }
+    50% { transform: translateY(-80px) translateX(60px); opacity: 1; }
+    100% { transform: translateY(0) translateX(0); opacity: .6; }
+}
+
+/* 7 — MEKTUP PARLAMA ÇERÇEVESİ */
+.letter-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    box-shadow: 0 0 25px rgba(255, 170, 220, 0.8) inset;
+    border-radius: 10px;
+    animation: glowPulse 3s infinite ease-in-out;
+}
+@keyframes glowPulse {
+    0% { opacity: .4; }
+    50% { opacity: 1; }
+    100% { opacity: .4; }
+}
+
+/* 8 — SAYFA KENARI PEMBE IŞIK HAREKETİ */
+.page-edges {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle at 10% 20%, rgba(255,200,240,.35), transparent 60%),
+                radial-gradient(circle at 90% 80%, rgba(255,180,220,.4), transparent 60%);
+    animation: edgeGlow 6s infinite alternate ease-in-out;
+}
+@keyframes edgeGlow {
+    0% { opacity: .5; }
+    100% { opacity: 1; }
+}
+
+/* 10 — ALTIN IŞIK ÇİZGİLERİ */
+.gold-line {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, gold, transparent);
+    top: -8px;
+    animation: goldShine 3s infinite linear;
+    opacity: .9;
+}
+@keyframes goldShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+</style>
+</head>
+<body>
+<div class="page-edges"></div>
+<div class="bokeh-strong" style="top:15%; left:20%; animation-delay:0s;"></div>
+<div class="bokeh-strong" style="top:60%; left:65%; animation-delay:3s;"></div>
+
+<div class="bokeh" style="top:20%; left:10%; animation-delay:0s;"></div>
+<div class="bokeh" style="top:50%; left:70%; animation-delay:2s;"></div>
+
+<div class="side-hearts" style="left:10px;">❤<br>❤<br>❤<br>❤</div>
+<div class="side-hearts" style="right:10px;">❤<br>❤<br>❤<br>❤</div>
+
+<script>
+for(let i=0;i<25;i++){
+    let h=document.createElement('div');
+    h.className='heart';
+    h.style.left=Math.random()*100+'%';
+    h.style.top=Math.random()*100+'%';
+    document.body.appendChild(h);
+}
+for(let i=0;i<30;i++){
+    let s=document.createElement('div');
+    s.className='sparkle';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=Math.random()*2+'s';
+    document.body.appendChild(s);
+}
+</script>
+
+<div class="envelope-box" id="envBox">
+    <div class="ribbon"></div>
+    <img src="pngwing.com.png" class="envelope-img" />
+    <div class="title">İYİKİ VARSINIZ RUKİYE TÖREN</div>
+    <button class="open-btn" onclick="openLetter()">AÇ</button>
+</div>
+
+<!-- LETTER CLOSE BUTTON WILL BE ADDED BY SCRIPT -->
+<div id="letter">
+    <div class="glow-flash"></div>
+    <p><b>Sevgili RUKİYE HOCAM,</b></p>
+    <p>Bu satırları yazarken içimde hem büyük bir heyecan hem de tarifsiz bir minnet duygusu var. Bugün sizin gününüz… Belki takvime göre sıradan bir tarih olabilir ama benim için çok daha özel bir anlam taşıyor...</p>
+</div>
+
+<div class="copyright">Telif Hakkı Emir Tayyip Yıldırım’a Aittir</div>
+
+<script>
+function openLetter() {
+    const env = document.querySelector('.envelope-img');
+    env.style.transition = '0.6s';
+    env.style.transform = 'scale(1.2) rotateX(80deg)';
+    env.style.opacity = '0';
+
+    setTimeout(() => {
+        document.getElementById("envBox").style.display = "none";
+
+        const letter = document.getElementById("letter");
+        letter.classList.add("open");
+
+        letter.innerHTML = `
+        <div class=\"letter-glow\"></div>
+        <div class=\"gold-line\"></div>
+            <div class=\"glow-flash\"></div>
+            <p><b>Sevgili RUKİYE HOCAM,</b></p>
+            <p>Bu satırları yazarken içimde hem büyük bir heyecan hem de tarifsiz bir minnet duygusu var. Bugün sizin gününüz… Belki takvime göre sıradan bir tarih olabilir ama benim için çok daha özel bir anlam taşıyor. Çünkü bugün, hayatımıza değer katan, bize sadece bilgi değil hayat dersi de veren, duruşuyla ilham olan bir öğretmenin doğduğu gün.</p>
+            <p>Sizi tanıdığım günden beri, sadece bir eğitimci değil; aynı zamanda karakteriyle, zarafetiyle, sabrıyla ve bilgeliğiyle öğrencilerine yön veren, onların hayatına dokunan bir insan olduğunuzu gördüm. Bir öğretmenin etkisi bazen bir cümlede, bazen bir bakışta, bazen de bir gülümsemede saklıdır. Siz, o küçük dokunuşlarıyla öğrencilerinin ufkunu genişleten nadir insanlardansınız.</p>
+            <p>Sınıfta anlattığınız her konu, yaptığınız her açıklama, verdiğiniz her örnek sadece ders anlatmakla sınırlı kalmadı; aynı zamanda bizi hayata da hazırladı. Belki siz fark etmediniz ama söylediğiniz bir kelime, bir tavsiyeniz ya da gösterdiğiniz bir anlayış bana çok şey kattı. Bugün geriye dönüp baktığımda, \\"iyi ki sizi tanımışım\\", \\"iyi ki derslerinize girmişim\\" diyebiliyorum.</p>
+            <p>Bu yüzden doğum gününüzü kutlarken sadece bir yaş daha aldığınız için değil; bir yıl daha insanlara değer kattığınız, öğrencilerinize ışık olduğunuz, çevrenize sevgi ve ilham yaydığınız için tebrik etmek istiyorum.</p>
+            <p>Siz benim için her zaman saygı duyulan, örnek alınan, değer verilen bir öğretmen olarak kalacaksınız. Sizin öğrenci olmanın verdiği gurur, hayatım boyunca taşıyacağım bir şey.</p>
+            <p><b>Doğum gününüz kutlu olsun öğretmenim.</b></p>
+            <p>Yeni yaşınız; sağlıklı, huzurlu, başarılarla dolu, gönlünüzden geçen tüm güzelliklerin gerçekleştiği bir yıl olsun. Yolunuz daima açık, kalbiniz hep mutlu olsun.</p>
+            <p>Sizin gibi bir öğretmene denk gelmek benim için gerçekten büyük bir şans. İyi ki varsınız…</p>
+            <p>Saygılarımla,</p>
+            <p><b>Emir Tayyip Yıldırım</b></p>
+
+            <button id=\"closeBtn\" style=\"margin-top:25px;padding:12px 30px;font-size:18px;background:#ff8cb3;border:none;border-radius:10px;color:white;cursor:pointer;box-shadow:0 0 12px #ff8cb3;\">Kapat</button>
+        `;
+
+        document.getElementById('closeBtn').onclick = closeLetter;
+    }, 600);
+}
+
+function closeLetter() {
+    const letter = document.getElementById("letter");
+    letter.classList.remove("open");
+    letter.style.opacity = "0";
+
+    setTimeout(() => {
+        letter.style.display = "none";
+        const envBox = document.getElementById("envBox");
+        envBox.style.display = "block";
+        const env = document.querySelector('.envelope-img');
+        env.style.opacity = "1";
+        env.style.transform = "scale(1) rotateX(0deg)";
+    }, 500);
+}
+</script>
+<script>
+</script>
+</body>
